@@ -11,6 +11,12 @@ const createWindow = () => {
   const mainWindow = new BrowserWindow({
     width: 800,
     height: 600,
+    titleBarStyle: 'hidden',
+    titleBarOverlay: {
+      color: '#000000',        // background color of title bar
+      symbolColor: '#ffffff',  // close/min/max icons
+      height: 40
+    },
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
     },

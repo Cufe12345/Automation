@@ -1,0 +1,24 @@
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding-left: 10%;
+    padding-right: 10%;
+}
+.title{
+    font-weight: bold;
+    font-size: 50px;
+    padding-right: 15%;
+}
+.titleContainer{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+}
+.icon{
+    padding-top: 13px;
+    width: 5em;
+    height: 5em;
+}
