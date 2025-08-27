@@ -1,6 +1,10 @@
-import { app, BrowserWindow } from 'electron';
+import { app, BrowserWindow, ipcMain } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
+
+
+const fs = require('fs');
+
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
   app.quit();
@@ -21,6 +25,25 @@ const createWindow = () => {
       preload: path.join(__dirname, 'preload.js'),
     },
   });
+
+ipcMain.on("saveData", (_sender,data) => {
+  console.log(data);
+  let jsonData = JSON.stringify(data);
+  fs.writeFileSync("data/data.json",jsonData);
+  console.log("Data Saved");
+});
+
+ipcMain.handle("loadData", async () => {
+  if(fs.existsSync("data/data.json")){
+    let data = JSON.parse(fs.readFileSync("data/data.json"))
+    console.log("LOADED MAIN:",data);
+    return data;
+  }
+  else{
+    console.log("Failed to read");
+    return -1;
+  }
+});
 
   // and load the index.html of the app.
   if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {

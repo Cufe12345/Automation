@@ -50,6 +50,14 @@ const SelectDevice = ({cameras, setStep, OnNext}) => {
             setCameraStream(null);
         }
     }
+
+    async function OnConfirm(){
+        window.Bridge.saveData(cameras[cameraIndex].label, cameras[cameraIndex].deviceId);
+        const loaded = await window.Bridge.loadData();
+        console.log("Loaded: ", loaded);
+        // OnNext();
+    }
+
     return(
         <div className={classes.container}>
             <p className={classes.text}>Select the camera you want to use below</p>
@@ -92,7 +100,7 @@ const SelectDevice = ({cameras, setStep, OnNext}) => {
                 <Button 
                     variant="contained" 
                     className={classes.button}
-                    onClick={OnNext} 
+                    onClick={OnConfirm} 
                     disabled={confirmDisabled}
                     sx={{
                         "&.Mui-disabled": {
