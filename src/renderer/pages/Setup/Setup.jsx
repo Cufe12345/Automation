@@ -1,12 +1,20 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import classes from './Setup.module.css';
 import { FaCog } from "react-icons/fa";
 import SearchingDevices from "./SearchingDevices";
 import StartingPage from "./StartingPage";
+import SelectDevice from "./SelectDevice";
 import { useNavigate } from "react-router-dom";
 const Setup = () => {
     const [step,setStep] = useState(0);
     const navigate = useNavigate();
+    const [cameras,setCameras] = useState();
+
+    useEffect(() => {
+        if(step === 1){
+            setStep(step+1)
+        }
+    },[cameras]);
 
     function OnNext(){
         setStep(step+1);
@@ -29,7 +37,9 @@ const Setup = () => {
             {step === 0 ? (
                 <StartingPage OnNext={OnNext} OnExit={OnExit}/>
             ) : (null)}
-            {step === 1 ? (<SearchingDevices OnPrevious={OnPrevious} />) : (null) }
+            {step === 1 ? (<SearchingDevices OnPrevious={OnPrevious} 
+                            setCameras={setCameras} />) : (null) }
+            {step === 2 ? (<SelectDevice cameras={cameras} setStep={setStep} OnNext={OnNext}/>) : (null) }
         </div>
     )
 }
