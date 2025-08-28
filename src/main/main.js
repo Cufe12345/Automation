@@ -45,6 +45,18 @@ ipcMain.handle("loadData", async () => {
   }
 });
 
+ipcMain.handle("loadAutomationsData", async () => {
+  if(fs.existsSync("data/automationData.json")){
+    let data = JSON.parse(fs.readFileSync("data/automationData.json"))
+    console.log("LOADED MAIN:",data);
+    return data;
+  }
+  else{
+    console.log("Failed to read");
+    return -1;
+  }
+});
+
   // and load the index.html of the app.
   if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
     mainWindow.loadURL(MAIN_WINDOW_VITE_DEV_SERVER_URL);

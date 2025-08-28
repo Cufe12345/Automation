@@ -6,9 +6,15 @@ const Home = () => {
 
     const navigate = useNavigate();
 
-    function OnStart(){
+    async function OnStart(){
         //in future check if first time otherwise dont go to setup
-        navigate("/setup");
+        const loaded = await window.Bridge.loadData();
+        if(loaded.cameraLabel != null || loaded.cameraDeviceId){
+            navigate("/ready");
+        }
+        else{
+            navigate("/setup");
+        }
     }
     function OnExit(){
         console.log("Clicked exit");
