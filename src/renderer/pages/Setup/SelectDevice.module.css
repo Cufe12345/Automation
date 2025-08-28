@@ -1,0 +1,48 @@
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.text{
+    font-weight: bold;
+    font-size: 30px;
+}
+.select{
+    background-color: #4EFE1B !important;
+    color: black !important;
+    font-weight: bold !important;
+}
+.selectLabel{
+    color: black !important;
+    
+}
+.menuItem{
+    background-color: #4EFE1B !important;
+}
+.video{
+    border-color: #4EFE1B;
+    border-radius: 10px;
+    border: solid
+}
+.videoContainer{
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 50vh;
+}
+.button{
+    color: black !important;
+    font-weight: bold !important;
+    background-color: #4EFE1B !important;
+    width: 30%;
+    margin-top: 5% !important;
+    font-size: large !important;
+
+}
+.buttonContainer{
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
