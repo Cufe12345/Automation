@@ -13,9 +13,14 @@ let loadData = async () =>{
     return await ipcRenderer.invoke("loadData");
 }
 
+let loadAutomationsData = async () =>{
+  return await ipcRenderer.invoke("loadAutomationsData");
+}
+
 let bridge = {
   saveData,
-  loadData
+  loadData,
+  loadAutomationsData
 };
 
 contextBridge.exposeInMainWorld("Bridge", bridge);

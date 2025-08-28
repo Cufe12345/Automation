@@ -3,6 +3,8 @@ import { HashRouter, Routes as DomRoutes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Setup from "./pages/Setup/Setup";
+import Ready from "./pages/Ready";
+import CreateAutomation from "./pages/CreateAutomation/CreateAutomation";
 
 export function Routes() {
   return (
@@ -10,6 +12,8 @@ export function Routes() {
       <DomRoutes>
         <Route path="/" element={<Home />} />
         <Route path="/setup" element={ <Setup/> } />
+        <Route path="/ready" element={ <Ready/> }/>
+        <Route path="/createAutomation" element={ <CreateAutomation/> }/>
       </DomRoutes>
     </HashRouter>
   );
