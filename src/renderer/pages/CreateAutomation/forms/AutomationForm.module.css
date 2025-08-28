@@ -1,0 +1,33 @@
+.textField{
+    background-color: #4EFE1B !important;
+    color: black !important;
+    font-weight: bold !important;
+    border-color: #4EFE1B;
+    border-radius: 10px;
+    border: solid
+}
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.button{
+    color: black !important;
+    font-weight: bold !important;
+    background-color: #4EFE1B !important;
+    width: 30%;
+    margin-top: 5% !important;
+    font-size: 30px !important;
+    padding: 0%
+
+}
+.iconButton{
+    color: black !important;
+    font-weight: bold !important;
+    background-color: #4EFE1B !important;
+    width: 22%;
+    margin-top: 5% !important;
+    font-size: 25px !important;
+    padding: 0%
+}
