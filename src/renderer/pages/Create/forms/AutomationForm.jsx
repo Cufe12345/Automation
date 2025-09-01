@@ -3,6 +3,7 @@ import { TextField, Button,IconButton, FormControl,Select,MenuItem, InputLabel }
 import DeleteIcon from '@mui/icons-material/Delete';
 import { styled} from "@mui/material/styles";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const CustomTextField = styled(TextField)({
   "& .MuiOutlinedInput-root": {
@@ -17,34 +18,73 @@ const CustomTextField = styled(TextField)({
     color: "black",
   },
 });
-const AutomationForm = () => {
+const AutomationForm = ({setConfirmDisabled,setCreateModelEnabled}) => {
     const[models,setModels] = useState([]);
-    const [loadedModels,setLoadedModels] = useState([{name:"None"},{name:"Fake Model1"},{name:"Fake model 2"}]);
+    const [loadedModels,setLoadedModels] = useState([{name:"Fake Model1"},{name:"Fake model 2"}]);
+    const [automationName, setAutomationName] = useState("");
 
+    function onCreateNewModel(){
+      setCreateModelEnabled(true);
+    }
     function addModel(){
-        setModels([...models,loadedModels[0]])
+        var newModels = [...models, ""];
+        setModels(newModels)
+        updateConfirmStatus(newModels,automationName);
     }
 
+    function modelsAreAllValid(newModels){
+      var outcome = true;
+      if(newModels.length == 0){
+        return false;
+      }
+      newModels.forEach(model => {
+        if(model == ""){
+          outcome = false;
+          return;
+        }
+      });
+      return outcome;
+    }
     function deleteModel(index){
-      console.log("Index: ",index)
       var temp = [...models];
-      console.log("TEMP: ",temp);
       temp.splice(index,1);
       setModels(temp);
+      updateConfirmStatus(temp,automationName);
     }
 
+    function updateConfirmStatus(tempModels,name){
+      if( name != "" && modelsAreAllValid(tempModels)){
+        setConfirmDisabled(false);
+      }
+      else{
+        setConfirmDisabled(true);
+      }
+    }
     function modelChanged(modelIndex,value){
       var temp = [...models];
       temp[modelIndex] = value;
       setModels(temp);
+      updateConfirmStatus(temp,automationName);
     }
+
+    function fieldChanged(event){
+      setAutomationName(event.target.value);
+      updateConfirmStatus(models,event.target.value);
+    }
+
+
 
     return(
         <div className={classes.container}>
-            <CustomTextField className={classes.textField} id="filled-basic" label="Automation Name" variant="filled" />
-            <h2>Models</h2>
+            <CustomTextField onChange={fieldChanged} className={classes.textField} id="filled-basic" label="Automation Name" variant="filled" />
+            <div className={classes.modelTitleContainer}>
+              <h2 className={classes.modelText}>Models</h2>
+              <div className={classes.createModelButtonContainer}>
+                <Button className={classes.button} onClick={onCreateNewModel}>Create New Model</Button>
+              </div>
+            </div>
             {models.map((model,index) =>(
-              <div className={classes.modelContainer}>
+              <div className={classes.modelContainer} key={index}>
                 <FormControl variant="filled" sx={{ m: 1, minWidth: 120 }}>
                     <InputLabel className={classes.selectLabel} id="model-select-label">Model</InputLabel>
                     <Select 
