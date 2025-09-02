@@ -53,8 +53,8 @@ const SelectDevice = ({cameras, setStep, OnNext}) => {
 
     async function OnConfirm(){
         window.Bridge.saveData(cameras[cameraIndex].label, cameras[cameraIndex].deviceId);
-        const loaded = await window.Bridge.loadData();
-        console.log("Loaded: ", loaded);
+        // const loaded = await window.Bridge.loadData();
+        // console.log("Loaded: ", loaded);
         // OnNext();
     }
 

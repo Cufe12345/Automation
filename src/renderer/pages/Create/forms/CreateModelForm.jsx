@@ -19,7 +19,7 @@ const CustomTextField = styled(TextField)({
   },
 });
 
-const CreateModelForm = ({setConfirmDisabled}) => {
+const CreateModelForm = ({setConfirmDisabled,createModelData}) => {
 
     const [name,setName] = useState("");
     const [modelPath,setModelPath] = useState("");
@@ -30,8 +30,12 @@ const CreateModelForm = ({setConfirmDisabled}) => {
     const [returns,setReturns] = useState([]);
 
     useEffect(() => {
-        updateConfirmStatus(name,modelPath,weightsPath,inputTypeValue,returns)
+        var result = updateConfirmStatus(name,modelPath,weightsPath,inputTypeValue,returns)
+        if(result){
+            createModelData(name,modelPath,weightsPath,inputTypeValue,returns);
+        }
     },[name,modelPath,weightsPath,inputTypeValue,returns])
+
 
     function onInputTypeChange(event){
         setInputTypeValue(event.target.value);
@@ -61,9 +65,11 @@ const CreateModelForm = ({setConfirmDisabled}) => {
           tempInputTypeValue != "" && checkReturnsAreValid(tempReturns)
       ){
         setConfirmDisabled(false);
+        return true;
       }
       else{
         setConfirmDisabled(true);
+        return false;
       }
     }
 
@@ -100,6 +106,7 @@ const CreateModelForm = ({setConfirmDisabled}) => {
     function onWeightPathChange(event){
         setWeightsPath(event.target.value)
     }
+
 
     return (
         <div className={classes.container}>

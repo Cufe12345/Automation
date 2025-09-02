@@ -2,7 +2,7 @@ import classes from "./AutomationForm.module.css";
 import { TextField, Button,IconButton, FormControl,Select,MenuItem, InputLabel } from "@mui/material";
 import DeleteIcon from '@mui/icons-material/Delete';
 import { styled} from "@mui/material/styles";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const CustomTextField = styled(TextField)({
@@ -18,18 +18,54 @@ const CustomTextField = styled(TextField)({
     color: "black",
   },
 });
-const AutomationForm = ({setConfirmDisabled,setCreateModelEnabled}) => {
+const AutomationForm = ({setConfirmDisabled,setCreateModelEnabled,createAutomationData,currentAutomationData}) => {
     const[models,setModels] = useState([]);
     const [loadedModels,setLoadedModels] = useState([{name:"Fake Model1"},{name:"Fake model 2"}]);
     const [automationName, setAutomationName] = useState("");
 
+    useEffect(() =>{
+      loadModels();
+    },[])
+
+    useEffect(() =>{
+      repopulateForm();
+    },[loadedModels])
+    
+    useEffect(() => {
+      var result = updateConfirmStatus(automationName,models);
+      if(true){
+        createAutomationData(automationName,models);
+      }
+    },[automationName,models])
+
+
+    function repopulateForm(){
+      console.log(currentAutomationData);
+      if(currentAutomationData != {}){
+        console.log("HERE");
+        setModels(currentAutomationData.models);
+        setAutomationName(currentAutomationData.automationName);
+      }
+    }
     function onCreateNewModel(){
       setCreateModelEnabled(true);
     }
     function addModel(){
         var newModels = [...models, ""];
         setModels(newModels)
-        updateConfirmStatus(newModels,automationName);
+    }
+
+    async function loadModels(){
+        var modelData = await window.Bridge.loadModelData();
+        var keys = Object.keys(modelData);
+        var model = [];
+        keys.forEach((key) => {
+          var temp = modelData[key];
+          temp["id"] = key;
+          model.push(temp)
+        });
+        console.log("LOADED MODEL: ",model);
+        setLoadedModels(model);
     }
 
     function modelsAreAllValid(newModels){
@@ -52,31 +88,31 @@ const AutomationForm = ({setConfirmDisabled,setCreateModelEnabled}) => {
       updateConfirmStatus(temp,automationName);
     }
 
-    function updateConfirmStatus(tempModels,name){
+    function updateConfirmStatus(name,tempModels){
       if( name != "" && modelsAreAllValid(tempModels)){
         setConfirmDisabled(false);
+        return true;
       }
       else{
         setConfirmDisabled(true);
+        return false;
       }
     }
     function modelChanged(modelIndex,value){
       var temp = [...models];
       temp[modelIndex] = value;
       setModels(temp);
-      updateConfirmStatus(temp,automationName);
     }
 
     function fieldChanged(event){
       setAutomationName(event.target.value);
-      updateConfirmStatus(models,event.target.value);
     }
 
 
 
     return(
         <div className={classes.container}>
-            <CustomTextField onChange={fieldChanged} className={classes.textField} id="filled-basic" label="Automation Name" variant="filled" />
+            <CustomTextField onChange={fieldChanged} value={automationName} className={classes.textField} id="filled-basic" label="Automation Name" variant="filled" />
             <div className={classes.modelTitleContainer}>
               <h2 className={classes.modelText}>Models</h2>
               <div className={classes.createModelButtonContainer}>
@@ -106,7 +142,7 @@ const AutomationForm = ({setConfirmDisabled,setCreateModelEnabled}) => {
                         }}
                     >
                         {loadedModels.map((loadedModel,indexLoadedModel) => (
-                            <MenuItem className={classes.menuItem} key={indexLoadedModel} value={loadedModel}>{loadedModel.name}</MenuItem>
+                            <MenuItem className={classes.menuItem} key={indexLoadedModel} value={loadedModel}>{loadedModel.modelName}</MenuItem>
                         ))}
                     </Select>
                 </FormControl>

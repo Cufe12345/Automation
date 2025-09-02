@@ -13,14 +13,31 @@ let loadData = async () =>{
     return await ipcRenderer.invoke("loadData");
 }
 
-let loadAutomationsData = async () =>{
-  return await ipcRenderer.invoke("loadAutomationsData");
+let loadAutomationData = async () =>{
+  return await ipcRenderer.invoke("loadAutomationData");
+}
+
+let saveAutomationData = (automationData) => {
+  console.log("BRIDGE: ",automationData)
+  ipcRenderer.send("saveAutomationData", automationData);
+};
+
+let saveModelData = (modelData) => {
+  console.log("BRIDGE: ",modelData)
+  ipcRenderer.send("saveModelData", modelData);
+};
+
+let loadModelData = async () =>{
+  return await ipcRenderer.invoke("loadModelData");
 }
 
 let bridge = {
   saveData,
   loadData,
-  loadAutomationsData
+  loadAutomationData,
+  loadModelData,
+  saveModelData,
+  saveAutomationData
 };
 
 contextBridge.exposeInMainWorld("Bridge", bridge);
