@@ -7,7 +7,7 @@ import CreateModel from "./CreateModel";
 const CreateAutomation = () => {
     const [confirmDisabled, setConfirmDisabled] = useState(true);
     const [createModelEnabled, setCreateModelEnabled] = useState(false);
-    const [currentAutomationData, setCurrentAutomationData] = useState({});
+    const [currentAutomationData, setCurrentAutomationData] = useState({automationName:"",models:[]});
     const [loadedAutomations, setLoadedAutomations] = useState({});
     
     const navigate = useNavigate();

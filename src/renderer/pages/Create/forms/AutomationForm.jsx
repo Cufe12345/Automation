@@ -20,30 +20,42 @@ const CustomTextField = styled(TextField)({
 });
 const AutomationForm = ({setConfirmDisabled,setCreateModelEnabled,createAutomationData,currentAutomationData}) => {
     const[models,setModels] = useState([]);
-    const [loadedModels,setLoadedModels] = useState([{name:"Fake Model1"},{name:"Fake model 2"}]);
+    const [loadedModels,setLoadedModels] = useState([]);
     const [automationName, setAutomationName] = useState("");
-
+    const [loading,setLoading] = useState(true);
     useEffect(() =>{
       loadModels();
+      setLoading(true);
     },[])
 
     useEffect(() =>{
-      repopulateForm();
+      if(loadedModels.length != 0){
+        repopulateForm();
+      }
+      setLoading(false);
     },[loadedModels])
     
     useEffect(() => {
-      var result = updateConfirmStatus(automationName,models);
-      if(true){
+      if(!loading){
+        updateConfirmStatus(automationName,models);
         createAutomationData(automationName,models);
       }
     },[automationName,models])
 
 
     function repopulateForm(){
-      console.log(currentAutomationData);
       if(currentAutomationData != {}){
-        console.log("HERE");
-        setModels(currentAutomationData.models);
+        var mappedModels = [];
+        currentAutomationData.models.forEach((model)=>{
+          var found = loadedModels.find(item => item.id === model.id);
+          if( found != undefined){
+            mappedModels.push(found);
+          }
+          else{
+            mappedModels.push('')
+          }
+        })
+        setModels(mappedModels);
         setAutomationName(currentAutomationData.automationName);
       }
     }
