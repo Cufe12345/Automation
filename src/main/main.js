@@ -3,7 +3,9 @@ import path from 'node:path';
 import started from 'electron-squirrel-startup';
 
 
+
 const fs = require('fs');
+const {spawn} = require("child_process")
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -26,6 +28,9 @@ const createWindow = () => {
     },
   });
 
+ipcMain.on("startAutomation", (_sender,data) => {
+  pythonProcess = spawn("python", ["./automationHelper.py"])
+});
 ipcMain.on("saveData", (_sender,data) => {
   console.log(data);
   let jsonData = JSON.stringify(data);
