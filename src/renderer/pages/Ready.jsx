@@ -7,6 +7,7 @@ const Ready = () => {
     const [automations,setAutomations] = useState([]);
     const [automationIndex, setAutomationIndex] = useState(-1);
     const [startDisabled, setStartDisabled] = useState(true);
+    const [loadedAutomations, setLoadedAutomations] = useState({});
 
     const navigate = useNavigate();
 
@@ -14,18 +15,46 @@ const Ready = () => {
         LoadAutomations();
     },[])
 
+    useEffect(() => {
+        updateAutomations();
+    },[loadedAutomations])
+
+    useEffect(() =>{
+        updateDisabled();
+    },[automations,automationIndex])
+
+    function updateAutomations(){
+        let keys = Object.keys(loadedAutomations);
+        let tempArray = [];
+        keys.forEach((key) =>{
+            let temp = loadedAutomations[key];
+            temp["id"] = key;
+            tempArray.push(temp);
+        })
+        console.log("AUTO FOUND",tempArray);
+        setAutomations(tempArray);
+    }
+
     function automationChanged(event){
         setAutomationIndex(event.target.value);
     }
 
+    function updateDisabled(){
+        if(automations[automationIndex] != null && automations[automationIndex].id != null){
+            setStartDisabled(false);
+            return;
+        }
+        setStartDisabled(true);
+    }
+
     async function LoadAutomations(){
-        const data = await window.Bridge.loadAutomationsData();
+        const data = await window.Bridge.loadAutomationData();
         if(data == -1){
             console.log("Failed to load data");
             return;
         }
         console.log(data);
-        setAutomations(data);
+        setLoadedAutomations(data);
     }
 
     function OnExit(){
@@ -60,7 +89,7 @@ const Ready = () => {
                 >
                     <MenuItem className={classes.menuItem} value={-1}>None</MenuItem>
                     {automations.map((automation,index) => (
-                        <MenuItem className={classes.menuItem} key={index} value={index}>{automation.name}</MenuItem>
+                        <MenuItem className={classes.menuItem} key={index} value={index}>{automation.automationName}</MenuItem>
                     ))}
                 </Select>
             </FormControl>

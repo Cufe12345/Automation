@@ -4,7 +4,8 @@ import { HashRouter, Routes as DomRoutes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Setup from "./pages/Setup/Setup";
 import Ready from "./pages/Ready";
-import CreateAutomation from "./pages/CreateAutomation/CreateAutomation";
+import CreateAutomation from "./pages/Create/CreateAutomation";
+import CreateModel from "./pages/Create/CreateModel";
 
 export function Routes() {
   return (
@@ -14,6 +15,7 @@ export function Routes() {
         <Route path="/setup" element={ <Setup/> } />
         <Route path="/ready" element={ <Ready/> }/>
         <Route path="/createAutomation" element={ <CreateAutomation/> }/>
+        <Route path="/createModel" element={ <CreateModel/> }/>
       </DomRoutes>
     </HashRouter>
   );

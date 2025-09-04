@@ -1,0 +1,83 @@
+.textField{
+    background-color: #4EFE1B !important;
+    color: black !important;
+    font-weight: bold !important;
+    border-color: #4EFE1B;
+    border-radius: 10px;
+    border: solid
+}
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+.iconButton{
+    color: black !important;
+    font-weight: bold !important;
+    background-color: #4EFE1B !important;
+    width: 5%;
+    margin-top: 2% !important;
+    font-size: 25px !important;
+    padding: 0%
+}
+.select{
+    background-color: #4EFE1B !important;
+    color: black !important;
+    font-weight: bold !important;
+}
+.selectLabel{
+    color: black !important;
+    
+}
+.menuItem{
+    background-color: #4EFE1B !important;
+}
+.modelContainer{
+    display: flex;
+}
+.buttonDelete{
+    color: black !important;
+    /* font-weight: bold !important; */
+    background-color: #4EFE1B !important;
+    width: 40%;
+    /* margin-top: 5% !important; */
+    font-size: 15px !important;
+    padding: 0%
+}
+.buttonDeleteText{
+    margin-top: 0;
+    margin-bottom: 0;
+}
+.deleteIcon{
+    color: white !important;
+}
+
+.modelTitleContainer{
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+.button{
+    color: black !important;
+    font-weight: bold !important;
+    background-color: #4EFE1B !important;
+    /* width: 100%; */
+    /* margin-top: 5% !important; */
+    font-size: 15px !important;
+    padding: 0%
+
+
+}
+.createModelButtonContainer{
+    width: 50%;
+    display: flex;
+    justify-content: space-around;
+}
+.modelText{
+    width: 50%;
+    display: flex;
+    justify-content: flex-end;
+    padding-left: 80px;
+}

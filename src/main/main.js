@@ -45,7 +45,7 @@ ipcMain.handle("loadData", async () => {
   }
 });
 
-ipcMain.handle("loadAutomationsData", async () => {
+ipcMain.handle("loadAutomationData", async () => {
   if(fs.existsSync("data/automationData.json")){
     let data = JSON.parse(fs.readFileSync("data/automationData.json"))
     console.log("LOADED MAIN:",data);
@@ -55,6 +55,32 @@ ipcMain.handle("loadAutomationsData", async () => {
     console.log("Failed to read");
     return -1;
   }
+});
+
+ipcMain.handle("loadModelData", async () => {
+  if(fs.existsSync("data/modelData.json")){
+    let data = JSON.parse(fs.readFileSync("data/modelData.json"))
+    console.log("LOADED MAIN:",data);
+    return data;
+  }
+  else{
+    console.log("Failed to read");
+    return -1;
+  }
+});
+
+ipcMain.on("saveModelData", (_sender,data) => {
+  console.log(data);
+  let jsonData = JSON.stringify(data);
+  fs.writeFileSync("data/modelData.json",jsonData);
+  console.log("Data Saved");
+});
+
+ipcMain.on("saveAutomationData", (_sender,data) => {
+  console.log(data);
+  let jsonData = JSON.stringify(data);
+  fs.writeFileSync("data/automationData.json",jsonData);
+  console.log("Data Saved");
 });
 
   // and load the index.html of the app.

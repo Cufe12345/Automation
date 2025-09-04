@@ -1,1 +1,1 @@
-[]
+{"1756832534383":{"automationName":"test","models":[{"modelName":"test","modelPath":"1","weightsPath":"2","inputType":"Audio","return":[{"return":"1","action":"a"}],"id":"1756830331315"}]}}

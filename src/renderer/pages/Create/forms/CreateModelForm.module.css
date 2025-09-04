@@ -1,0 +1,56 @@
+.textField{
+    background-color: #4EFE1B !important;
+    color: black !important;
+    font-weight: bold !important;
+    border-color: #4EFE1B;
+    border-radius: 10px;
+    border: solid;
+    margin-top: 20px !important;
+}
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+.select{
+    background-color: #4EFE1B !important;
+    color: black !important;
+    font-weight: bold !important;
+}
+.selectLabel{
+    color: black !important;
+    
+}
+.menuItem{
+    background-color: #4EFE1B !important;
+}
+.fileIcon{
+    cursor: pointer;
+    font-size: 25px;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+.fieldIconContainer{
+    display: flex;
+    align-items: center;
+}
+.iconButton{
+    color: black !important;
+    font-weight: bold !important;
+    background-color: #4EFE1B !important;
+    width: 5%;
+    margin-top: 2% !important;
+    font-size: 25px !important;
+    padding: 0%
+}
+.deleteIcon{
+    color: white !important;
+    margin-top: 20px !important;
+}
+.returnItemContainer{
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+}
