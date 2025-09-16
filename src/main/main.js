@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
 
@@ -28,9 +28,89 @@ const createWindow = () => {
     },
   });
 
-ipcMain.on("startAutomation", (_sender,data) => {
-  pythonProcess = spawn("python", ["./automationHelper.py"])
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+ipcMain.on("startAutomation", async (_sender,automationData) => {
+  const outputFilePath = path.join(__dirname, "output.txt");
+  console.log(outputFilePath);
+  if(fs.existsSync(outputFilePath)){
+    await fs.promises.unlink(outputFilePath);
+  }
+
+  let pythonPath = path.join(__dirname,"automationHelper.py");
+  console.log(pythonPath);
+  
+  let pythonProcess = spawn("python", [pythonPath])
+
+  let buffer = "";
+
+  pythonProcess.stdout.on("data", (data) => {
+    buffer += data.toString();
+
+    let parts = buffer.split("\n");
+    buffer = parts.pop();
+
+    for (const msg of parts){
+      if (msg.trim() !== ""){
+        // console.log(`Recieved ${msg}`);
+        switch (msg[0]){
+          case '0':
+            console.log("Started Successfully");
+            console.log(automationData);
+            const content = "0" + automationData.models[0].modelPath + "*" + automationData.models[0].weightsPath;
+            pythonProcess.stdin.write(content + "\n");
+            break;
+          case '1':
+            console.log("Failed to open model, make sure you have a valid path and model is a json file");
+            break;
+          case '2':
+            console.log("Failed to load weights. Make sure path is correct and weights are valid for model");
+            break;
+          case '3':
+            console.log("Loaded model Successfully");
+            break;
+          case '4':
+            console.log("Failed to find person in image");
+            break;
+          case '5':
+            console.log("Image size is too small something went wrong");
+            break;
+          case '6':
+            console.log(`Result: ${msg}`);
+            break;
+          case '7':
+            console.log("Failed to extract weight and model path")
+            break;
+          case '8':
+            console.log("No model loaded, cant make a prediction")
+            break;
+          default:
+            console.log(`Other: ${msg}`);
+            break;
+        }
+      }
+    }
+  })
+  pythonProcess.stderr.on("data", (data) => {
+    console.error(`Python Error: ${data}`);
+  })
+  pythonProcess.on("close", (code) => {
+    console.log(`python exit with code ${code}`);
+  })
+
+  // const content = "0" + data.models[0].modelPath + "*" + data.models[0].weightsPath;
+  // pythonProcess.stdin.write(content + "\n");
+  // console.log(content)
+  // console.log("Wrote to python");
+
+  // while (!fs.existsSync(outputFilePath)) {
+  //   await wait(2000);
+  // }
+  console.log("Complete");
 });
+
 ipcMain.on("saveData", (_sender,data) => {
   console.log(data);
   let jsonData = JSON.stringify(data);
@@ -87,6 +167,22 @@ ipcMain.on("saveAutomationData", (_sender,data) => {
   fs.writeFileSync("data/automationData.json",jsonData);
   console.log("Data Saved");
 });
+
+ipcMain.handle("openFile", async(_sender,modelPath) =>{
+  const filters = modelPath ?
+    [{ name: "JSON Files", extensions: ["json"] }] :
+    [{ name: "HDF5 Files", extensions: ["h5"] }];
+  const {canceled,filePaths} = await dialog.showOpenDialog({
+    properties: ["openFile"],
+      filters
+  });
+  if(canceled){
+    return null;
+  }
+  else{
+    return filePaths[0];
+  }
+})
 
   // and load the index.html of the app.
   if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {

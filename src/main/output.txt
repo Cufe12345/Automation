@@ -1,0 +1,4 @@
+
+#1: Failed to open model, make sure you have a valid path and model is a json file
+#2: Failed to load weights. Make sure path is correct and weights are valid for model
+Loaded Successfully
