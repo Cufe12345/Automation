@@ -55,41 +55,45 @@ ipcMain.on("startAutomation", async (_sender,automationData) => {
     for (const msg of parts){
       if (msg.trim() !== ""){
         // console.log(`Recieved ${msg}`);
+        let message = null;
         switch (msg[0]){
           case '0':
-            console.log("Started Successfully");
-            console.log(automationData);
+            mainWindow.webContents.send('python-data', "Started Successfully");
+            message ="Loading model...";
             const content = "0" + automationData.models[0].modelPath + "*" + automationData.models[0].weightsPath;
             pythonProcess.stdin.write(content + "\n");
             break;
           case '1':
-            console.log("Failed to open model, make sure you have a valid path and model is a json file");
+            message = "Failed to open model, make sure you have a valid path and model is a json file";
             break;
           case '2':
-            console.log("Failed to load weights. Make sure path is correct and weights are valid for model");
+            message = "Failed to load weights. Make sure path is correct and weights are valid for model";
             break;
           case '3':
-            console.log("Loaded model Successfully");
+            message = "Loaded model Successfully";
             break;
           case '4':
-            console.log("Failed to find person in image");
+            message = "Failed to find person in image";
             break;
           case '5':
-            console.log("Image size is too small something went wrong");
+            message = "Image size is too small something went wrong";
             break;
           case '6':
-            console.log(`Result: ${msg}`);
+            message = `Result: ${msg}`;
             break;
           case '7':
-            console.log("Failed to extract weight and model path")
+            message = "Failed to extract weight and model path";
             break;
           case '8':
-            console.log("No model loaded, cant make a prediction")
+            message = "No model loaded, cant make a prediction";
             break;
           default:
-            console.log(`Other: ${msg}`);
+            message = `Other: ${msg}`;
             break;
         }
+
+        mainWindow.webContents.send('python-data', message)
+        console.log(message);
       }
     }
   })
@@ -182,6 +186,21 @@ ipcMain.handle("openFile", async(_sender,modelPath) =>{
   else{
     return filePaths[0];
   }
+})
+
+ipcMain.on("save-image", (event, dataUrl) =>{
+  const base64Data = dataUrl.replace(/^data:image\/png;base64,/,"");
+
+  const filePath = path.join(__dirname, "input.png");
+
+  fs.writeFile(filePath, base64Data, "base64", (err) =>{
+    if(err){
+      console.error("Error saving image:",err);
+    }
+    else{
+      console.log("Image saved");
+    }
+  })
 })
 
   // and load the index.html of the app.

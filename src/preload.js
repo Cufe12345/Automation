@@ -31,13 +31,31 @@ let loadModelData = async () =>{
   return await ipcRenderer.invoke("loadModelData");
 }
 
+let startAutomation = (data) =>{
+  ipcRenderer.send("startAutomation",data);
+}
+
+let openFile = async (modelPath) =>{
+  return await ipcRenderer.invoke("openFile",modelPath);
+}
+
+let onPythonData = (callback) => {
+  ipcRenderer.on('python-data', (_,data) => callback(data));
+}
+
+let saveImage = (dataUrl) => ipcRenderer.send("save-image", dataUrl);
+
 let bridge = {
   saveData,
   loadData,
   loadAutomationData,
   loadModelData,
   saveModelData,
-  saveAutomationData
+  saveAutomationData,
+  startAutomation,
+  openFile,
+  onPythonData,
+  saveImage
 };
 
 contextBridge.exposeInMainWorld("Bridge", bridge);

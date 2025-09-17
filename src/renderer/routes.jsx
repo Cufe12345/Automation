@@ -6,6 +6,7 @@ import Setup from "./pages/Setup/Setup";
 import Ready from "./pages/Ready";
 import CreateAutomation from "./pages/Create/CreateAutomation";
 import CreateModel from "./pages/Create/CreateModel";
+import RunningAutomation from "./pages/RunningAutomation";
 
 export function Routes() {
   return (
@@ -16,6 +17,7 @@ export function Routes() {
         <Route path="/ready" element={ <Ready/> }/>
         <Route path="/createAutomation" element={ <CreateAutomation/> }/>
         <Route path="/createModel" element={ <CreateModel/> }/>
+        <Route path="/runningAutomation" element={<RunningAutomation/> }/>
       </DomRoutes>
     </HashRouter>
   );

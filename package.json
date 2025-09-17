@@ -4,6 +4,12 @@
   "version": "1.0.0",
   "description": "My Electron application description",
   "main": ".vite/build/main.js",
+  "build": {
+    "extraResources":{
+      "from": "public/",
+      "to": "public/"
+    }
+  },
   "scripts": {
     "start": "electron-forge start",
     "package": "electron-forge package",

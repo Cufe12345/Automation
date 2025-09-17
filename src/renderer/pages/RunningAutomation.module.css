@@ -1,0 +1,59 @@
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.button{
+    color: black !important;
+    font-weight: bold !important;
+    background-color: #4EFE1B !important;
+    width: 40%;
+    margin-top: 5% !important;
+    font-size: 18px !important;
+
+}
+.buttonContainer{
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    height: 80vh;
+    justify-content: space-between;
+    align-items: center;
+}
+.terminalCard{
+    margin-top: 5vh;
+    width: 80%;
+    min-height: 30vh;
+    border-radius: 5px;
+    background-color: #4EFE1B;
+    overflow: auto;
+    padding-bottom: 2%;
+    padding-top: 1%;
+}
+.terminalContent{
+    margin: 0;
+    padding-left: 5%;
+    padding-top: 1%;
+    color: black !important;
+    font-size: 18px;
+}
+.controlButtonsContainer{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+}
+.video{
+    border-color: #4EFE1B;
+    border-radius: 10px;
+    border: solid
+}
+.videoContainer{
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+}

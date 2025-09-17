@@ -79,8 +79,16 @@ const CreateModelForm = ({setConfirmDisabled,createModelData}) => {
         setReturns(temp);
     }
 
-    function openFileExplorer(){
-
+    async function openFileExplorer(modelPath){
+        let result = await window.Bridge.openFile(modelPath);
+        if(result != null){
+            if(modelPath){
+                setModelPath(result);
+            }
+            else{
+                setWeightsPath(result);
+            }
+        }
     }
 
     function onReturnValueChange(index,value){
@@ -113,11 +121,11 @@ const CreateModelForm = ({setConfirmDisabled,createModelData}) => {
             <CustomTextField value={name} onChange={onNameChange} className={classes.textField} id="filled-basic" label="Model Name" variant="filled" />
             <div className={classes.fieldIconContainer}>
                 <CustomTextField  value={modelPath} onChange={onModelPathChange} className={classes.textField} id="filled-basic" label="Model Path" variant="filled" />
-                <FaFileUpload className={classes.fileIcon} onClick={openFileExplorer}/>
+                <FaFileUpload className={classes.fileIcon} onClick={() => openFileExplorer(true)}/>
             </div>
             <div className={classes.fieldIconContainer}>
                 <CustomTextField value={weightsPath} onChange={onWeightPathChange} className={classes.textField} id="filled-basic" label="Weights Path" variant="filled" />
-                <FaFileUpload className={classes.fileIcon} onClick={openFileExplorer}/>
+                <FaFileUpload className={classes.fileIcon} onClick={() => openFileExplorer(false)}/>
             </div>
             <FormControl variant="filled" sx={{ m: 1, minWidth: 120 }}>
                     <InputLabel className={classes.selectLabel} id="input-select-label">Input Type</InputLabel>

@@ -27,6 +27,7 @@ const CreateAutomation = () => {
         temp[key] = currentAutomationData;
         console.log(temp);
         window.Bridge.saveAutomationData(temp);
+        navigate("/ready");
     }
 
     function createAutomationData(name,models){

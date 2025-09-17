@@ -57,6 +57,10 @@ const Ready = () => {
         setLoadedAutomations(data);
     }
 
+    function startAutomation () {
+        navigate("/runningAutomation", {state: automations[automationIndex] });    
+    }
+
     function OnExit(){
         navigate("/");
     }
@@ -97,6 +101,7 @@ const Ready = () => {
                 <div className={classes.controlButtonsContainer}>
                     <Button variant="contained" className={classes.button}
                         disabled={startDisabled}
+                        onClick={startAutomation}
                         sx={{
                         "&.Mui-disabled": {
                             background: "#3A5B30 !important",
